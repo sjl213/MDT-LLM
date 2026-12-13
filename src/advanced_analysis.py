@@ -249,7 +249,7 @@ def fig_forest(subgroup_domain: pd.DataFrame, subgroup_diff: pd.DataFrame):
     ax.spines[["top", "right"]].set_visible(False)
     # Legend
     for m, c in model_colors.items():
-        ax.plot([], [], "o", color=c, label=m, markersize=8)
+        ax.plot([], [], "o", color=c, label={"deepseek-r1": "DeepSeek-V3.2", "claude-sonnet": "Claude Sonnet 4.5"}.get(m, m), markersize=8)
     ax.legend(fontsize=8, loc="lower right")
 
     # Right: by difficulty
@@ -334,7 +334,7 @@ def fig_cost_accuracy(agg: pd.DataFrame, ci: pd.DataFrame):
     from matplotlib.patches import Patch
     from matplotlib.lines import Line2D
     mlegend = [Line2D([], [], marker="o", color=c, linestyle="",
-                       markersize=10, label=m) for m, c in colors.items()]
+                       markersize=10, label={"deepseek-r1": "DeepSeek-V3.2", "claude-sonnet": "Claude Sonnet 4.5"}.get(m, m)) for m, c in colors.items()]
     clegend = [Line2D([], [], marker=markers[k], color="black", linestyle="",
                        markersize=10, label=COND_LABEL[k]) for k in CONDS]
     leg1 = ax.legend(handles=mlegend, title="Model", loc="upper left",
@@ -384,7 +384,7 @@ def fig_interaction(ci: pd.DataFrame):
         yerr = [sub["mean"] - sub["ci_lo"], sub["ci_hi"] - sub["mean"]]
         colors = ["#9CA3AF", "#6BAED6", "#FDB863", "#E6550D"]
         bars = ax.bar(x, y, yerr=yerr, color=colors, capsize=4, edgecolor="black")
-        ax.set_title(model, fontsize=10)
+        ax.set_title({"deepseek-r1": "DeepSeek-V3.2", "claude-sonnet": "Claude Sonnet 4.5"}.get(model, model), fontsize=10)
         ax.set_ylim(1, 5.1)
         ax.grid(axis="y", alpha=0.3)
         for b, v in zip(bars, y):

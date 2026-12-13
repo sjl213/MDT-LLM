@@ -2,7 +2,7 @@
 
 Design principles:
 - Single vertical flow axis, minimal arrow crossings.
-- Specialists collapsed inside ONE Phase-1 container (no 4 parallel arrows).
+- Specialists collapsed inside ONE Phase-1 container.
 - RAG rendered as a sidecar module, attached by a single augmentation arrow.
 - Evaluation layer as a single container with internal horizontal micro-flow.
 - Total of 5 main arrows (vs. ~15 in v2).
@@ -104,7 +104,7 @@ rbox(*P1, fc=C['phase1'][0], ec=C['phase1'][1], lw=1.6, r=0.18, zorder=1)
 
 # Header inside phase-1
 stext(P1[0] + 0.25, P1[1] + P1[3] - 0.22,
-      "Phase 1 — Specialist Agents (parallel, independent)",
+      "Phase 1 — Specialists (sequential calls)",
       fs=9.2, fw='bold', color=C['phase1'][1], ha='left')
 
 # 4 agent cards (compact)

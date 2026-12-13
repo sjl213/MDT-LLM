@@ -2,7 +2,7 @@
 Ablation 2: Enhanced MDT with Debate + Confidence
 ==================================================
 Runs enhanced_mdt_discussion on 100 questions × 2 strong models
-(Claude, DeepSeek-R1) to test whether debate & confidence weighting
+(Claude, DeepSeek-V3.2 in thinking mode) to test whether debate & confidence weighting
 provides meaningful gains over the baseline MDT.
 """
 

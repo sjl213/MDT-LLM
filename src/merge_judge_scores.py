@@ -5,7 +5,7 @@ Inputs:
   - outputs/validation_judge_scores.csv   (pilot: all 4 models, Q001-Q018 partial)
   - outputs/judge_gpt4omini.csv           (GPT-4o-mini, Q011-Q100)
   - outputs/judge_claude.csv              (Claude Sonnet, Q011-Q100)
-  - outputs/judge_deepseek.csv            (DeepSeek R1, Q011-Q100)
+  - outputs/judge_deepseek.csv            (DeepSeek-V3.2, Q011-Q100)
   - outputs/judge_llama.csv               (Llama 3.3-70B, Q011-Q100)
 
 Output:

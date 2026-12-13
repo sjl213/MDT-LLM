@@ -25,7 +25,7 @@ configs = [
     ('Llama-3.3-70B\n(homo)', main_j[(main_j['model']=='llama-3.3-70b') & (main_j['condition']=='mdt_zeroshot')]['mean'].mean(), 0.02, '#ea580c'),
     ('GPT-4o-mini\n(homo)', main_j[(main_j['model']=='gpt-4o-mini') & (main_j['condition']=='mdt_zeroshot')]['mean'].mean(), 0.005, '#2563eb'),
     ('Claude-Sonnet\n(homo)', main_j[(main_j['model']=='claude-sonnet') & (main_j['condition']=='mdt_zeroshot')]['mean'].mean(), 0.25, '#dc2626'),
-    ('DeepSeek-R1\n(homo)', main_j[(main_j['model']=='deepseek-r1') & (main_j['condition']=='mdt_zeroshot')]['mean'].mean(), 0.05, '#16a34a'),
+    ('DeepSeek-V3.2\n(homo)', main_j[(main_j['model']=='deepseek-r1') & (main_j['condition']=='mdt_zeroshot')]['mean'].mean(), 0.05, '#16a34a'),
     ('HETERO\n(all 4 mixed)', het[het['condition']=='mdt_zeroshot_hetero']['mean'].mean(), 0.17, '#7c3aed'),
 ]
 
@@ -45,7 +45,7 @@ for b, v in zip(bars, means):
 # Highlight hetero
 bars[-1].set_edgecolor('gold')
 bars[-1].set_linewidth(3)
-ax1.axhline(max(means[:-1]), color='gray', linestyle='--', alpha=0.5, label='Best homogeneous')
+ax1.axhline(max(means[:-1]), color='gray', linestyle='--', alpha=0.5, label='Highest observed homogeneous score')
 ax1.legend(loc='lower right', fontsize=9)
 ax1.spines[['top','right']].set_visible(False)
 
@@ -62,7 +62,7 @@ ax2.scatter(costs[hetero_idx], means[hetero_idx], s=400, facecolors='none',
 ax2.set_xscale('log')
 ax2.set_xlabel('Estimated Cost per Question (USD, log scale)')
 ax2.set_ylabel('Mean Judge Score (1–5)')
-ax2.set_title('Cost-Quality Frontier (Heterogeneous highlighted in gold)')
+ax2.set_title('Estimated costs and scores for stored answers')
 ax2.grid(alpha=0.3)
 ax2.spines[['top','right']].set_visible(False)
 

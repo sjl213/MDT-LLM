@@ -34,8 +34,8 @@ def main():
     ap.add_argument("--model", default="deepseek-v4-pro-nothink"); a = ap.parse_args()
     pages = json.load(open(CACHE_DIR / "pages.json"))
     summaries = json.load(open(OUT)) if OUT.exists() else {}
-    todo = [p for p in pages if f"{p['file']}|{p['pdf_page']}" not in summaries]
-    print(f"{len(pages)} pages; {len(summaries)} done; {len(todo)} to describe with {a.model}")
+    remaining_pages = [p for p in pages if f"{p['file']}|{p['pdf_page']}" not in summaries]
+    print(f"{len(pages)} pages; {len(summaries)} done; {len(remaining_pages)} to describe with {a.model}")
     lock = threading.Lock()
 
     def work(p):
@@ -44,13 +44,13 @@ def main():
 
     n = 0
     with ThreadPoolExecutor(a.workers) as ex:
-        for fut in as_completed([ex.submit(work, p) for p in todo]):
+        for fut in as_completed([ex.submit(work, p) for p in remaining_pages]):
             p, s = fut.result(); n += 1
             if s:
                 with lock:
                     summaries[f"{p['file']}|{p['pdf_page']}"] = s
-                    if n % 50 == 0 or n == len(todo):
-                        json.dump(summaries, open(OUT, "w"), ensure_ascii=False, indent=0); print(f"  {n}/{len(todo)}", flush=True)
+                    if n % 50 == 0 or n == len(remaining_pages):
+                        json.dump(summaries, open(OUT, "w"), ensure_ascii=False, indent=0); print(f"  {n}/{len(remaining_pages)}", flush=True)
     json.dump(summaries, open(OUT, "w"), ensure_ascii=False, indent=0)
     print(f"saved {len(summaries)} descriptions -> {OUT}")
 

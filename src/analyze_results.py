@@ -139,7 +139,7 @@ def fig2_overall_bar(df: pd.DataFrame):
                label=COND_LABELS[cond], color=colors[i], edgecolor="white")
 
     ax.set_xticks(x + 1.5 * width)
-    ax.set_xticklabels(MODELS_ORDER, fontsize=10)
+    ax.set_xticklabels([{"deepseek-r1": "DeepSeek-V3.2", "claude-sonnet": "Claude Sonnet 4.5"}.get(m, m) for m in MODELS_ORDER], fontsize=10)
     ax.set_ylabel("Mean Score (1–5)")
     ax.set_ylim(1, 5.2)
     ax.legend(loc="upper right", fontsize=9)
@@ -158,7 +158,7 @@ def fig3_domain_heatmap(df: pd.DataFrame):
     pivot = (sub.groupby(["model", "domain_short"])["accuracy"]
                 .mean().reset_index()
                 .pivot(index="model", columns="domain_short", values="accuracy"))
-    pivot = pivot.loc[MODELS_ORDER]
+    pivot = pivot.loc[MODELS_ORDER].rename(index={"deepseek-r1": "DeepSeek-V3.2", "claude-sonnet": "Claude Sonnet 4.5"})
 
     fig, ax = plt.subplots(figsize=(8, 4))
     sns.heatmap(pivot, annot=True, fmt=".2f", cmap="YlGnBu",
@@ -187,11 +187,11 @@ def fig4_improvement_bar(df: pd.DataFrame):
                label=COND_LABELS[cond], color=colors[i], edgecolor="white")
 
     ax.set_xticks(x + width)
-    ax.set_xticklabels(MODELS_ORDER, fontsize=10)
+    ax.set_xticklabels([{"deepseek-r1": "DeepSeek-V3.2", "claude-sonnet": "Claude Sonnet 4.5"}.get(m, m) for m in MODELS_ORDER], fontsize=10)
     ax.set_ylabel("Accuracy Improvement (Δ)")
     ax.axhline(0, color="grey", linewidth=0.5)
     ax.legend(fontsize=9)
-    ax.set_title("Improvement Over Single Zero-Shot Baseline")
+    ax.set_title("Score difference from the single zero-shot baseline")
     ax.spines[["top", "right"]].set_visible(False)
 
     fig.savefig(f"{OUTDIR}/fig4_improvement.png")
@@ -216,7 +216,7 @@ def fig5_hallucination(df: pd.DataFrame):
                label=COND_LABELS[cond], color=colors[i], edgecolor="white")
 
     ax.set_xticks(x + 1.5 * width)
-    ax.set_xticklabels(MODELS_ORDER, fontsize=10)
+    ax.set_xticklabels([{"deepseek-r1": "DeepSeek-V3.2", "claude-sonnet": "Claude Sonnet 4.5"}.get(m, m) for m in MODELS_ORDER], fontsize=10)
     ax.set_ylabel("Hallucination Rate (%)")
     ax.legend(fontsize=9)
     ax.set_title("Hallucination Rate by Model and Condition")
@@ -236,7 +236,7 @@ def fig6_difficulty(df: pd.DataFrame):
     fig, ax = plt.subplots(figsize=(7, 5))
     for model in MODELS_ORDER:
         m = avg[avg["model"] == model].set_index("difficulty").loc[diff_order]
-        ax.plot(diff_order, m["accuracy"], marker="o", label=model, linewidth=2)
+        ax.plot(diff_order, m["accuracy"], marker="o", label={"deepseek-r1": "DeepSeek-V3.2", "claude-sonnet": "Claude Sonnet 4.5"}.get(model, model), linewidth=2)
 
     ax.set_ylabel("Accuracy Score")
     ax.set_ylim(1, 5.2)

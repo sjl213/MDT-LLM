@@ -8,7 +8,7 @@ Role assignment reflects plausible strengths:
 - Medical Oncologist:   Claude Sonnet (best at nuanced therapy reasoning)
 - Thoracic Surgeon:     GPT-4o-mini  (cost-efficient workhorse)
 - Radiation Oncologist: Llama-3.3-70B (open-weight baseline)
-- Pathologist/Molec:    DeepSeek-R1  (strong at multi-step reasoning)
+- Pathologist/Molec:    DeepSeek-V3.2 (thinking mode)
 - Moderator:            Claude Sonnet (synthesis needs high capability)
 """
 

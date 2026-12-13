@@ -1,7 +1,7 @@
 """
 Ablation 3: RAG top-k Sensitivity
 ==================================
-Tests whether the observed "RAG hurts" finding is robust to retrieval depth.
+Compares observed scores across retrieval depths in the archived experiment.
 Runs single_rag on 100 questions × 2 strong models × k ∈ {1, 3, 10}
 (we already have k=5 data from the main experiment).
 """

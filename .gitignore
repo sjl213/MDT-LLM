@@ -64,7 +64,7 @@ paper/latex/*.synctex.gz
 paper/latex/*.fdb_latexmk
 paper/latex/*.fls
 paper/latex/main.pdf
-paper/mdt-llm-jksucis.zip
+paper/*.zip
 
-# Claude/AI assistant directories
+# Local workspace files
 .claude/

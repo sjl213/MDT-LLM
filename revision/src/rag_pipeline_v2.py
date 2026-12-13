@@ -1,21 +1,19 @@
 """
 RAG pipeline v2: structure-aware chunking + hybrid retrieval + reranking
 =======================================================================
-Addresses reviewer critiques of the original pipeline (fixed 512-character
-recursive splitting; dense-only retrieval):
-
-  * Parsing   : PyMuPDF page text with NCCN header/footer boilerplate removed;
-                every page is labelled with its own NCCN page code (e.g.
-                NSCL-3, NSCL-H (6 of 8), MS-73), guideline title and PDF page.
+  * Parsing   : PyMuPDF text with selected recurring header/footer lines
+                filtered. Pages use an extracted code or a fallback label,
+                the historical source title and the PDF page number.
   * Chunking  : the NCCN *page* (one algorithm / table / discussion page) is
                 the unit returned to the LLM (parent). Overlapping ~700-char
                 child windows are indexed for matching (parent-document
-                retrieval), so a recommendation is never cut in half.
+                retrieval).
   * Lexical   : BM25 (Okapi) over child windows.
   * Dense     : BAAI/bge-large-en-v1.5 (1024-d, cosine), run locally.
   * Fusion    : reciprocal-rank fusion (RRF, k=60) of the two child rankings,
                 aggregated to parents by max.
-  * Reranking : cross-encoder BAAI/bge-reranker-v2-m3 on (query, page).
+  * Reranking : BAAI/bge-reranker-v2-m3 on (query, first 4,000 characters
+                of the description and page text), with a 1,024-token limit.
 
 Modes
   dense_chunk    naive 512/128 chunking of raw page text + dense retrieval
@@ -38,10 +36,17 @@ import config
 
 GUIDELINES_DIR = Path(config.RAG_CONFIG["guidelines_dir"])
 CACHE_DIR = Path("data/rag_v2")
-DOC_TITLES = {
+SOURCE_TITLES = {
     "nscl": "NCCN Guidelines: Non-Small Cell Lung Cancer v5.2026",
     "sclc": "NCCN Guidelines: Small Cell Lung Cancer v2.2026",
-    "lung_screening": "NCCN Guidelines: Lung Cancer Screening v2.2026",
+    "lung_screening": "NCCN Guidelines: Lung Cancer Screening v1.2026",
+    "ici_tox": "NCCN Guidelines: Management of Immune Checkpoint Inhibitor-Related Toxicities v1.2026",
+}
+# Preserve the exact text used in the archived index and generator inputs.
+# SOURCE_TITLES identifies the source editions. DOC_TITLES reproduces the labels.
+DOC_TITLES = {
+    **SOURCE_TITLES,
+    "lung_screening": SOURCE_TITLES["lung_screening"].replace("v1.2026", "v2.2026"),
     "ici_tox": "NCCN Guidelines: Management of Immunotherapy-Related Toxicities v1.2026",
 }
 EMBED_MODEL = "BAAI/bge-large-en-v1.5"

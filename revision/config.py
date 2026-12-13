@@ -8,10 +8,7 @@ Supports: OpenAI, Anthropic (Claude), DeepSeek, Together AI.
 import os
 
 # ── API Keys ─────────────────────────────────────────────────────
-# Keys read from environment variables. To set them:
-#   1) Copy .env.example to .env.local and fill in your keys
-#   2) Run:  source .env.local
-# OR export them directly:  export OPENAI_API_KEY="sk-..."
+# Set the required provider keys in the process environment before running the code.
 OPENAI_API_KEY    = os.environ.get("OPENAI_API_KEY", "")
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 DEEPSEEK_API_KEY  = os.environ.get("DEEPSEEK_API_KEY", "")
@@ -23,7 +20,7 @@ def _check_keys(required: list[str]):
     if missing:
         raise RuntimeError(
             f"Missing API keys: {missing}. "
-            f"Set them as environment variables (see .env.example)."
+            f"Set them as environment variables."
         )
 
 # ── Model Definitions ─────────────────────────────────────────────
@@ -40,6 +37,7 @@ MODELS = {
         "api_key_var": "ANTHROPIC_API_KEY",
         "base_url": None,                 # Anthropic SDK uses default endpoint
     },
+    # Archived lookup key for the April DeepSeek-V3.2 thinking-mode calls.
     "deepseek-r1": {
         "provider": "openai",             # deepseek uses openai-compatible API
         "model_id": "deepseek-reasoner",

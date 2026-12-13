@@ -43,7 +43,7 @@ for model, vals in results.items():
     xs = [0] + k_vals
     ys = [vals[k] for k in xs]
     ax.plot(xs, ys, marker=markers[model], markersize=9,
-            linewidth=2, color=colors[model], label=model)
+            linewidth=2, color=colors[model], label={"deepseek-r1": "DeepSeek-V3.2", "claude-sonnet": "Claude Sonnet 4.5"}.get(model, model))
     # Annotate baseline
     ax.axhline(vals[0], color=colors[model], linestyle='--', alpha=0.3)
     ax.text(11, vals[0], f"  ZS baseline", color=colors[model],
@@ -51,7 +51,7 @@ for model, vals in results.items():
 
 ax.set_xlabel("RAG top-k (0 = zero-shot)")
 ax.set_ylabel("Mean Judge Score (1–5)")
-ax.set_title("RAG Retrieval Depth Sensitivity\n(Every k ≥ 1 harms performance; effect is k-insensitive)")
+ax.set_title("Retrieval depth and observed mean scores")
 ax.set_xticks([0, 1, 3, 5, 10])
 ax.set_xticklabels(['ZS (k=0)', 'k=1', 'k=3', 'k=5', 'k=10'])
 ax.grid(alpha=0.3)
